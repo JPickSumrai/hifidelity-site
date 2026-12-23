@@ -1,190 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Hi_Fidelity — your AI context, owned and portable</title>
-<meta name="description" content="Capture a conversation from Claude, ChatGPT, or Gemini and carry it to any other. A browser extension by Pickering Design Group. Local-first, user-owned." />
-<meta property="og:title" content="Hi_Fidelity — your AI context, owned and portable" />
-<meta property="og:description" content="Capture a conversation from Claude, ChatGPT, or Gemini and carry it to any other. Local-first, user-owned." />
-<meta property="og:type" content="website" />
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hi_Fidelity — Pickering Design Group</title>
 <style>
-  :root{
-    --ink:#0B0E11;
-    --panel:#141A1F;
-    --hair:#26303A;
-    --paper:#E9E6DF;
-    --muted:#7C8893;
-    --brass:#C9A24B;
-    --teal:#3FB7A6;
-    --maxw:720px;
-    --serif:ui-serif,Georgia,"Times New Roman",serif;
-    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  }
-  *{box-sizing:border-box;}
-  html{-webkit-text-size-adjust:100%;}
-  body{
-    margin:0; background:var(--ink); color:var(--paper);
-    font-family:var(--sans); font-size:17px; line-height:1.62;
-    -webkit-font-smoothing:antialiased;
-  }
-  body::before{
-    content:""; position:fixed; inset:0;
-    background-image:
-      linear-gradient(var(--hair) 1px, transparent 1px),
-      linear-gradient(90deg, var(--hair) 1px, transparent 1px);
-    background-size:64px 64px; opacity:.05; pointer-events:none; z-index:0;
-  }
-  .wrap{
-    position:relative; z-index:1; max-width:var(--maxw); margin:0 auto;
-    padding:clamp(28px,7vw,72px) clamp(20px,6vw,40px) 80px;
-  }
-  .stamp{
-    font-family:var(--mono); font-size:12px; letter-spacing:.08em;
-    color:var(--muted); text-transform:uppercase;
-    display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline;
-    padding-bottom:18px; border-bottom:1px solid var(--hair);
-  }
-  .stamp .brand{color:var(--brass);}
-  .stamp .status{margin-left:auto;}
-  h1{
-    font-family:var(--serif); font-weight:400;
-    font-size:clamp(34px,7.5vw,58px); line-height:1.04;
-    letter-spacing:-.012em; margin:48px 0 12px;
-  }
-  h1 em{font-style:italic; color:var(--brass);}
-  .deck{
-    font-family:var(--serif); font-size:clamp(18px,3.4vw,21px);
-    color:var(--muted); font-style:italic; margin:0 0 8px;
-  }
-  h2{
-    font-family:var(--mono); font-size:12.5px; letter-spacing:.22em;
-    text-transform:uppercase; color:var(--brass);
-    margin:52px 0 18px; font-weight:400;
-  }
-  p{margin:0 0 20px;}
-  .lede{font-family:var(--serif); font-size:clamp(20px,3.8vw,24px); line-height:1.4;}
-  strong{color:var(--paper); font-weight:600;}
-  .rule{border:0; border-top:1px solid var(--hair); margin:44px 0;}
-
-  .steps{list-style:none; padding:0; margin:0; counter-reset:s;}
-  .steps li{
-    counter-increment:s; position:relative;
-    padding:0 0 18px 44px; margin:0;
-  }
-  .steps li::before{
-    content:counter(s,decimal-leading-zero);
-    position:absolute; left:0; top:2px;
-    font-family:var(--mono); font-size:12px; color:var(--brass);
-    letter-spacing:.08em;
-  }
-  .steps b{display:block; color:var(--paper);}
-  .steps span{color:var(--muted); font-size:15.5px;}
-
-  .tiers{display:grid; grid-template-columns:1fr; gap:14px; margin:0;}
-  @media(min-width:560px){.tiers{grid-template-columns:1fr 1fr;}}
-  .tier{
-    border:1px solid var(--hair); border-radius:2px;
-    background:var(--panel); padding:22px 24px;
-  }
-  .tier .name{
-    font-family:var(--mono); font-size:11px; letter-spacing:.12em;
-    text-transform:uppercase; color:var(--muted); margin-bottom:6px;
-  }
-  .tier .price{font-family:var(--serif); font-size:30px; line-height:1.1; margin-bottom:12px;}
-  .tier .price small{font-size:14px; color:var(--muted); font-family:var(--mono);}
-  .tier ul{margin:0; padding-left:18px; color:var(--muted); font-size:15px;}
-  .tier li{margin:4px 0;}
-  .tier.pro{border-color:var(--brass);}
-
-  .note{
-    border-left:2px solid var(--teal); background:var(--panel);
-    padding:18px 22px; margin:0 0 20px; color:var(--muted); font-size:15.5px;
-  }
-  .note b{color:var(--teal); font-family:var(--mono); font-size:12px;
-    letter-spacing:.1em; text-transform:uppercase; display:block; margin-bottom:6px;}
-
-  a{color:var(--brass); text-decoration:none; border-bottom:1px solid rgba(201,162,75,.35);}
-  a:hover{border-bottom-color:var(--brass);}
-
-  footer{
-    margin-top:56px; padding-top:22px; border-top:1px solid var(--hair);
-    font-family:var(--mono); font-size:12.5px; color:var(--muted);
-    display:flex; flex-wrap:wrap; gap:8px 22px;
-  }
-  footer .who{width:100%; margin-bottom:6px;}
+body{font-family:-apple-system,Helvetica,Arial,sans-serif;background:#111;color:#ddd;margin:0;line-height:1.6}
+main{max-width:40rem;margin:0 auto;padding:4rem 1.5rem}
+h1{font-size:1.8rem;margin:0 0 .25rem;color:#fff}
+h2{font-size:1.35rem;color:#fff;margin:2rem 0 .75rem}
+h3{font-size:1.1rem;color:#fff;margin:2rem 0 .5rem}
+.by{color:#999;margin:0 0 2.5rem}
+ul{padding-left:1.2rem}
+li{margin:.4rem 0}
+.tag{color:#fff;font-weight:600;margin:2rem 0}
+.small{color:#aaa;font-size:.92rem}
+.note{color:#bbb;font-size:.95rem;border-left:3px solid #4fd1c5;padding-left:1rem;margin:2rem 0}
+a{color:#4fd1c5}
+footer{color:#888;font-size:.85rem;margin-top:3rem}
 </style>
 </head>
 <body>
-<div class="wrap">
+<main>
+<h1>Hi_Fidelity</h1>
+<p class="by">Pickering Design Group</p>
 
-  <div class="stamp">
-    <span class="brand">Hi_Fidelity</span>
-    <span>Pickering Design Group</span>
-    <span class="status">Pre-launch</span>
-  </div>
+<h2>Spend less time explaining. More time creating.</h2>
 
-  <h1>Your AI context is <em>an asset you own</em>.</h1>
-  <p class="deck">Capture it on any platform. Carry it to any other.</p>
+<p>You've already explained your project, established your objectives, explored ideas and refined your approach. Starting a new AI conversation shouldn't mean starting your work all over again.</p>
 
-  <p class="lede">You build real thinking inside an AI conversation — the constraints, the decisions, the dead ends already ruled out. Then you open a different assistant and start from nothing.</p>
+<p>Hi_Fidelity is a browser extension designed for developers, researchers, entrepreneurs, writers and professionals who use AI as part of their everyday workflow.</p>
 
-  <p>Hi_Fidelity is a browser extension that makes that context portable. Capture a thread from Claude, ChatGPT, or Gemini with one click, then inject it into a conversation anywhere else. The continuity is yours, not the platform's.</p>
+<p>Hi_Fidelity saves AI chat text on your device so you can bring prior context into another chat. Review the text before sending and continue working with the information that matters to you.</p>
 
-  <hr class="rule" />
+<h3>Built for people who use AI to build things.</h3>
+<ul>
+<li><strong>Developers</strong> — Carry forward project requirements, technical discussions and troubleshooting history.</li>
+<li><strong>Researchers</strong> — Bring previous findings, questions and working theories into new conversations.</li>
+<li><strong>Entrepreneurs</strong> — Continue developing business strategies, products and operational plans.</li>
+<li><strong>Writers and creators</strong> — Keep continuity across drafts, concepts and creative direction.</li>
+<li><strong>Professionals</strong> — Cut down on repeated explanations across ongoing projects and everyday tasks.</li>
+</ul>
 
-  <h2>How it works</h2>
-  <ol class="steps">
-    <li><b>Capture</b><span>Open the extension on a conversation worth keeping and it captures that thread, at full depth — not a digest of it. Nothing runs in the background, and nothing happens on any site other than Claude, ChatGPT, and Gemini.</span></li>
-    <li><b>Keep</b><span>Stored in your browser, on your hardware. Color-coded by source, searchable by keyword or platform. The most recent 100 are retained.</span></li>
-    <li><b>Carry</b><span>One click inserts a saved session's context into your current chat, on any supported platform.</span></li>
-  </ol>
+<p class="tag">Your work continues. Bring your saved context with you.</p>
 
-  <h2>Pricing</h2>
-  <div class="tiers">
-    <div class="tier">
-      <div class="name">Free</div>
-      <div class="price">$0</div>
-      <ul>
-        <li>Unlimited capture</li>
-        <li>Search and filter</li>
-        <li>Context injection</li>
-        <li>Local state capture</li>
-        <li>No account, no key</li>
-      </ul>
-    </div>
-    <div class="tier pro">
-      <div class="name">Pro</div>
-      <div class="price">$15 <small>/ month</small></div>
-      <ul>
-        <li>Everything in Free</li>
-        <li>AI state compression — decisions, blockers, open questions, next action</li>
-        <li>8,000,000 tokens / month</li>
-        <li>Bring your own key for more</li>
-        <li>Up to 2 devices</li>
-      </ul>
-    </div>
-  </div>
+<p class="small">Capture depends on the text accessible to the browser extension. Not all prior turns or attachments may be available, and destination limits may affect use.</p>
 
-  <h2>What leaves your device</h2>
-  <p>By default, nothing. Capture and storage run entirely in your browser. Conversation text is sent out only if you turn on AI state compression — to our proxy and Google's Gemini API, or directly to a provider whose key you supplied. Nothing is retained on our servers once the memory object is built.</p>
-  <p>Read the full <a href="/privacy/">privacy policy</a>.</p>
+<p class="note">This site is being updated.</p>
 
-  <h2>Status</h2>
-  <div class="note">
-    <b>Not yet available</b>
-    Hi_Fidelity is in review for the Chrome Web Store. This page will carry the install link once it is live.
-  </div>
+<p class="small">Hi_Fidelity is an independent product and is not affiliated with, endorsed or approved by the named AI providers. Use only content that you are authorized to save and transfer, and comply with the relevant service's requirements.</p>
 
-  <footer>
-    <span class="who">Pickering Design Group — Systems of Trust · Local First · Portability · Integrity</span>
-    <a href="/privacy/">Privacy</a>
-    <a href="https://exchange.pickeringdesigngroup.com/">The Exchange</a>
-    <a href="mailto:pdg.sumrai@gmail.com">Contact</a>
-  </footer>
-
-</div>
+<footer>
+<a href="/privacy/">Privacy policy</a> · <a href="mailto:pdg.sumrai@gmail.com">pdg.sumrai@gmail.com</a>
+</footer>
+</main>
 </body>
 </html>
